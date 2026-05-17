@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Attendance System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <i class="fa-solid fa-face-viewfinder"></i>
+                <h2>SmartAttend</h2>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active"><a href="#" id="nav-dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+                    <li><a href="#" id="nav-register"><i class="fa-solid fa-user-plus"></i> Register Student</a></li>
+                    <li><a href="/api/export" target="_blank"><i class="fa-solid fa-file-excel"></i> Export Report</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar glass-panel">
+                <div class="header-title">
+                    <h1 id="page-title">Dashboard</h1>
+                    <p id="current-date"></p>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+                    <span>Admin</span>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="view-section active">
+                <div class="stats-grid">
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon primary"><i class="fa-solid fa-users"></i></div>
+                        <div class="stat-details">
+                            <h3>Total Registered</h3>
+                            <h2 id="total-registered">0</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon success"><i class="fa-solid fa-user-check"></i></div>
+                        <div class="stat-details">
+                            <h3>Present Today</h3>
+                            <h2 id="total-present">0</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <div class="camera-section glass-panel">
+                        <div class="section-header">
+                            <h3>Live Camera Feed</h3>
+                            <div class="status-indicator live"><span></span> Live</div>
+                        </div>
+                        <div class="video-container">
+                            <video id="videoElement" autoplay></video>
+                            <img id="processedFrame" style="display: none;" />
+                            <canvas id="canvas" style="display: none;"></canvas>
+                        </div>
+                        <div class="camera-controls">
+                            <button id="toggle-camera" class="btn btn-primary"><i class="fa-solid fa-video"></i> Start Camera</button>
+                            <button id="toggle-recognition" class="btn btn-secondary" disabled><i class="fa-solid fa-bolt"></i> Start Auto-Attendance</button>
+                        </div>
+                    </div>
+
+                    <div class="recent-section glass-panel">
+                        <div class="section-header">
+                            <h3>Recent Attendance</h3>
+                        </div>
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Time</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="attendance-tbody">
+                                    <!-- Rows populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Register View -->
+            <section id="register-view" class="view-section">
+                <div class="register-container glass-panel">
+                    <div class="section-header">
+                        <h3>Register New User</h3>
+                        <p>Enter the name and capture 5 images for training.</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="student-name">Full Name</label>
+                        <input type="text" id="student-name" class="form-control" placeholder="e.g., John Doe" autocomplete="off">
+                    </div>
+                    
+                    <div class="registration-camera">
+                        <video id="regVideoElement" autoplay></video>
+                        <canvas id="regCanvas" style="display: none;"></canvas>
+                    </div>
+                    
+                    <div class="capture-status">
+                        <p>Images Captured: <span id="capture-count">0</span> / 5</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="capture-progress"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button id="start-capture-btn" class="btn btn-primary"><i class="fa-solid fa-camera"></i> Capture Face</button>
+                        <button id="submit-registration-btn" class="btn btn-success" disabled><i class="fa-solid fa-cloud-arrow-up"></i> Save & Train Model</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-message">Notification</span>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

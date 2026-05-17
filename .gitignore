@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+attendance/*.csv
+dataset/*
+!dataset/.gitkeep
+!attendance/.gitkeep
+trainer.yml
+label_map.json
